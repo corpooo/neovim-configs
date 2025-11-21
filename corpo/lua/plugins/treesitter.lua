@@ -4,41 +4,45 @@ return {
     lazy = false,
     branch = "main",
     build = ":TSUpdate",
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter-textobjects",
+    },
     opts = {},
     init = function()
-      local parser_installed = {
-        "lua",
-        "vim",
-        "vimdoc",
-        "html",
-        "css",
-        "styled",
-        "jsdoc",
-        "javascript",
-        "typescript",
-        "tsx",
-        "markdown",
-        "markdown_inline",
-        "json",
-        "jsonc",
-        "json5",
-        "yaml",
-        "toml",
-        "python",
-        "rust",
-        "go",
-        "bash",
-        "sql",
-        "dockerfile",
-        "gitignore",
-        "gitcommit",
-        "graphql",
-      }
+      local TS = require("nvim-treesitter")
 
       vim.defer_fn(function()
-        require("nvim-treesitter").install(parser_installed)
+        TS.install({
+          "lua",
+          "vim",
+          "vimdoc",
+          "html",
+          "css",
+          "styled",
+          "jsdoc",
+          "javascript",
+          "typescript",
+          "tsx",
+          "markdown",
+          "markdown_inline",
+          "json",
+          "jsonc",
+          "json5",
+          "yaml",
+          "toml",
+          "python",
+          "rust",
+          "go",
+          "bash",
+          "sql",
+          "dockerfile",
+          "gitignore",
+          "gitcommit",
+          "graphql",
+        })
       end, 1000)
-      require("nvim-treesitter").update()
+
+      TS.update()
 
       -- auto-start highlights & indentation
       vim.api.nvim_create_autocmd("FileType", {
@@ -55,5 +59,9 @@ return {
         end,
       })
     end,
+  },
+  {
+    "nvim-treesitter/nvim-treesitter-textobjects",
+    branch = "main",
   },
 }

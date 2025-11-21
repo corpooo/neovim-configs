@@ -99,31 +99,14 @@ return {
         enabled = true,
         auto_trigger = true,
         keymap = {
-          accept = "<Tab>",
-          accept_word = "<M-Tab>",
-          accept_line = false,
+          accept = "<M-e>",
+          accept_word = "<M-w>",
+          accept_line = "<M-l>",
         },
       },
     },
-    keys = {
-      {
-        "<M-e>",
-        function()
-          require("copilot.suggestion").accept()
-        end,
-      },
-      {
-        "<M-w>",
-        function()
-          require("copilot.suggestion").accept_word()
-        end,
-      },
-      {
-        "<M-l>",
-        function()
-          require("copilot.suggestion").accept_line()
-        end,
-      },
-    },
+    config = function(_, opts)
+      require("copilot").setup(opts)
+    end,
   },
 }

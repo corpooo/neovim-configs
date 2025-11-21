@@ -95,7 +95,7 @@ Crp.map("<localleader>,", modify_line_end_delimiter(","), { mode = "n", desc = "
 Crp.map("<localleader>:", modify_line_end_delimiter(";"), { mode = "n", desc = "add: ';' to end of line" })
 
 -- lists
-Crp.map("<leader>.", "<cmd>lopen<cr>", { mode = "n", desc = "list: location" })
+Crp.map("<leader>.", "<cmd>lopen<cr>", { mode = "n", desc = "list: loclist" })
 Crp.map("<leader>,", "<cmd>copen<cr>", { mode = "n", desc = "list: quickfix" })
 
 -- lazy

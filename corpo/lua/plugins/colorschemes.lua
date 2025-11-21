@@ -1,10 +1,10 @@
-Crp.colorscheme = "kanagawa"
+Crp.colorscheme = "folke/tokyonight.nvim"
 
 local get_theme = function(url, opts)
-  local theme_name = opts.name
+  local theme_name = opts.colorscheme
 
-  if Crp.colorscheme ~= theme_name then
-    return { url }
+  if Crp.colorscheme ~= url then
+    return vim.tbl_deep_extend("force", opts, { url })
   end
 
   return vim.tbl_deep_extend("force", opts, {
@@ -19,7 +19,7 @@ end
 
 return {
   get_theme("olivercederborg/poimandres.nvim", {
-    name = "poimandres",
+    colorscheme = "poimandres",
     opts = {
       bold_vert_split = true,
       disable_background = true,
@@ -27,19 +27,20 @@ return {
     },
   }),
   get_theme("eldritch-theme/eldritch.nvim", {
-    name = "eldritch",
+    colorscheme = "eldritch",
     opts = {
       transparent = true,
       terminal_colors = true,
     },
   }),
   get_theme("datsfilipe/vesper.nvim", {
-    name = "vesper",
+    colorscheme = "vesper",
     opts = {
       transparent = true,
     },
   }),
   get_theme("rose-pine/neovim", {
+    colorscheme = "rose-pine",
     name = "rose-pine",
     opts = {
       dim_inactive_windows = false,
@@ -50,10 +51,16 @@ return {
     },
   }),
   get_theme("rebelot/kanagawa.nvim", {
-    name = "kanagawa",
+    colorscheme = "kanagawa",
+    theme = "wave",
+    enabled = false,
     opts = {
       colors = {
         theme = { all = { ui = { bg_gutter = "none" } } },
+        palette = {
+          fujiWhite = "#FFFFFF",
+          oldWhite = "#E8E8E8",
+        },
       },
       transparent = true,
       overrides = function(colors)
@@ -89,5 +96,7 @@ return {
       end,
     },
   }),
-  get_theme("cryptomilk/nightcity.nvim", {}),
+  get_theme("folke/tokyonight.nvim", {
+    colorscheme = "tokyonight-night",
+  }),
 }

@@ -106,18 +106,18 @@ Crp.autocmd({
   end,
 })
 
-Crp.autocmd({
-  group = "HideTmuxStatusBar",
-  when = { "VimEnter", "FocusGained" },
-  run = function()
-    vim.fn.system("tmux set -g status off")
-  end,
-})
-
-Crp.autocmd({
-  group = "ShowTmuxStatusBar",
-  when = { "VimLeavePre", "FocusLost" },
-  run = function()
-    vim.fn.system("tmux set -g status on")
-  end,
-})
+-- Crp.autocmd({
+--   group = "HideTmuxStatusBar",
+--   when = { "VimEnter", "FocusGained" },
+--   run = function()
+--     vim.fn.system("tmux set -g status off")
+--   end,
+-- })
+--
+-- Crp.autocmd({
+--   group = "ShowTmuxStatusBar",
+--   when = { "VimLeavePre", "FocusLost" },
+--   run = function()
+--     vim.fn.system("tmux set -g status on")
+--   end,
+-- })

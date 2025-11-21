@@ -15,7 +15,8 @@ opt.grepformat = "%f:%l:%c:%m"
 opt.grepprg = "rg --vimgrep"
 opt.ignorecase = true -- Ignore case
 opt.jumpoptions = "view"
--- opt.laststatus = 3 -- global statusline
+-- opt.laststatus = 0 -- global statusline
+opt.laststatus = 2 -- global statusline
 opt.linebreak = true -- Wrap lines at convenient points
 opt.list = true -- Show some invisible characters (tabs...
 opt.listchars = { tab = "» ", trail = "·", nbsp = "␣", precedes = "«", extends = "»" }

@@ -121,12 +121,14 @@ return {
             require("mini.files").open(vim.uv.cwd(), true)
           end
         end,
+        desc = "mini: files",
       },
       {
         "<leader>E",
         function()
           require("mini.files").open(vim.uv.cwd(), true)
         end,
+        desc = "mini: files (root)",
       },
     },
     config = function(_, opts)
